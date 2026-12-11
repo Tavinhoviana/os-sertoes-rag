@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+child_vectordb/
+__pycache__/
+.ipynb_checkpoints/
+data/*.pdf
+naive_db/
+text_index/
+chroma_db/
