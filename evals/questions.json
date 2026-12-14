@@ -1,0 +1,129 @@
+
+[
+  {
+    "id": 1,
+    "question": "Quem foi Euclides da Cunha e em que contexto histórico escreveu Os Sertões?",
+    "language": "pt",
+    "expected_pages": [95, 96],
+    "answerable": true
+  },
+  {
+    "id": 2,
+    "question": "Qual é o principal acontecimento histórico retratado no livro?",
+    "language": "pt",
+    "expected_pages": [15, 16],
+    "answerable": true
+  },
+  {
+    "id": 3,
+    "question": "Em que região do Brasil ocorreu a Guerra de Canudos?",
+    "language": "pt",
+    "expected_pages": [10, 11],
+    "answerable": true
+  },
+  {
+    "id": 4,
+    "question": "Quem foi Antônio Conselheiro e qual era seu papel na comunidade de Canudos?",
+    "language": "pt",
+    "expected_pages": [20, 21],
+    "answerable": true
+  },
+  {
+    "id": 5,
+    "question": "Por que Canudos passou a ser considerado uma ameaça pelo governo republicano?",
+    "language": "pt",
+    "expected_pages": [25, 26],
+    "answerable": true
+  },
+  {
+    "id": 6,
+    "question": "Quais são as três grandes partes que estruturam Os Sertões?",
+    "language": "pt",
+    "expected_pages": [5, 6],
+    "answerable": true
+  },
+  {
+    "id": 7,
+    "question": "Como Euclides da Cunha descreve a influência do clima e da geografia do sertão sobre a população sertaneja?",
+    "language": "pt",
+    "expected_pages": [30, 31],
+    "answerable": true
+  },
+  {
+    "id": 8,
+    "question": "Qual é a relação entre as condições sociais e econômicas do sertão e o surgimento de Canudos?",
+    "language": "pt",
+    "expected_pages": [32, 33],
+    "answerable": true
+  },
+  {
+    "id": 9,
+    "question": "Como o autor caracteriza o sertanejo na afirmação de que o sertanejo é, antes de tudo, um forte?",
+    "language": "pt",
+    "expected_pages": [35, 36],
+    "answerable": true
+  },
+  {
+    "id": 10,
+    "question": "Por que a Guerra de Canudos pode ser interpretada como um conflito entre o litoral e o interior do Brasil?",
+    "language": "pt",
+    "expected_pages": [40, 41],
+    "answerable": true
+  },
+  {
+    "id": 11,
+    "question": "Como a religiosidade popular influenciou a formação e a organização da comunidade de Canudos?",
+    "language": "pt",
+    "expected_pages": [2, 3],
+    "answerable": true
+  },
+  {
+    "id": 12,
+    "question": "De que maneira Euclides da Cunha apresenta as contradições da recém-estabelecida República brasileira?",
+    "language": "pt",
+    "expected_pages": [45, 46],
+    "answerable": true
+  },
+  {
+    "id": 13,
+    "question": "Como a visão científica e determinista do século XIX influencia a interpretação de Euclides da Cunha sobre o sertanejo?",
+    "language": "pt",
+    "expected_pages": [50, 51],
+    "answerable": true
+  },
+  {
+    "id": 14,
+    "question": "Por que o autor considera a destruição de Canudos um episódio trágico da história brasileira?",
+    "language": "pt",
+    "expected_pages": [55, 56],
+    "answerable": true
+  },
+  {
+    "id": 15,
+    "question": "Como a narrativa de Os Sertões transforma a Guerra de Canudos em uma crítica à sociedade brasileira?",
+    "language": "pt",
+    "expected_pages": [],
+    "answerable": true
+  },
+  {
+    "id": 16,
+    "question": "Quais diferenças culturais, sociais e políticas o livro evidencia entre a população do litoral e os habitantes do sertão?",
+    "language": "pt",
+    "expected_pages": [6, 7],
+    "answerable": true
+  },
+  {
+    "id": 17,
+    "question": "Em que medida Euclides da Cunha modifica sua percepção sobre os sertanejos ao longo da obra?",
+    "language": "pt",
+    "expected_pages": [10, 11],
+    "answerable": true
+  },
+  {
+    "id": 18,
+    "question": "Por que Os Sertões é considerado uma obra fundamental para compreender a formação social, política e cultural do Brasil?",
+    "language": "pt",
+    "expected_pages": [1, 2],
+    "answerable": true
+  }
+]
