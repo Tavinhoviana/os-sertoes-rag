@@ -1,23 +1,26 @@
-{
-  "collection": "default",
-  "retrieval": {
-    "without_rerank": {
-      "hit_at_3": 0.5384615384615384
+[
+  {
+    "label": "chunk1000",
+    "collection": "chunk1000",
+    "retrieval": {
+      "without_rerank": {
+        "hit_at_3": 0.46153846153846156
+      },
+      "with_rerank": {
+        "hit_at_3": 0.7692307692307693
+      }
     },
-    "with_rerank": {
-      "hit_at_3": 0.7692307692307693
+    "refusal_rate": 1.0,
+    "refusal_uses_rerank": true,
+    "answerable_questions": 13,
+    "unanswerable_questions": 3,
+    "params": {
+      "chunk_size": 1000,
+      "chunk_overlap": 150,
+      "retriever_k": 10,
+      "rerank_top_n": 3,
+      "cohere_model": "rerank-v3.5",
+      "openai_model": "gpt-4o-mini"
     }
-  },
-  "refusal_rate": 1.0,
-  "refusal_uses_rerank": true,
-  "answerable_questions": 13,
-  "unanswerable_questions": 3,
-  "params": {
-    "chunk_size": 4000,
-    "chunk_overlap": 20,
-    "retriever_k": 10,
-    "rerank_top_n": 3,
-    "cohere_model": "rerank-v3.5",
-    "openai_model": "gpt-4o-mini"
   }
-}
+]

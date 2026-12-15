@@ -1,9 +1,12 @@
 import json
 import time
+import sys
 from pathlib import Path
 
 from app import config
 from app.rag import NOT_FOUND, ask, get_retriever, page_of
+
+from app.ingestion import get_vectorstore
 
 QUESTIONS_PATH = Path(__file__).parent / "questions.json"
 RESULTS_PATH = Path(__file__).parent / "results.json"
@@ -81,3 +84,56 @@ if __name__ == "__main__":
     RESULTS_PATH.write_text(
         json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8"
     )
+
+def save_run(run: dict) -> None:
+    """Append one run to results.json (a list of runs)."""
+    runs = []
+    if RESULTS_PATH.exists():
+        existing = json.loads(RESULTS_PATH.read_text(encoding="utf-8"))
+        if isinstance(existing, list):  # old single-run format is discarded
+            runs = existing
+    runs.append(run)
+    RESULTS_PATH.write_text(
+        json.dumps(runs, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+
+
+if __name__ == "__main__":
+    run_label = sys.argv[1] if len(sys.argv) > 1 else "run"
+    collection = sys.argv[2] if len(sys.argv) > 2 else "default"
+    chunking = config.COLLECTIONS[collection]
+
+    if get_vectorstore(collection)._collection.count() == 0:
+        sys.exit(f"Collection '{collection}' is empty. Index it first.")
+
+    questions = load_questions()
+
+    rows = {}
+    for use_rerank in (False, True):
+        variant = "with_rerank" if use_rerank else "without_rerank"
+        rows[variant] = {"hit_at_3": evaluate_retrieval(questions, collection, use_rerank)}
+
+    refusal_rate = evaluate_refusals(questions, collection)
+
+    print(f"{run_label} ({collection})")
+    print(f"{'config':<16}{'hit@3':>8}")
+    for variant, row in rows.items():
+        print(f"{variant:<16}{row['hit_at_3']:>8.2f}")
+    print(f"\nrefusal rate (unanswerable questions): {refusal_rate:.2f}")
+
+    save_run({
+        "label": run_label,
+        "collection": collection,
+        "retrieval": rows,
+        "refusal_rate": refusal_rate,
+        "refusal_uses_rerank": True,
+        "answerable_questions": sum(q["answerable"] for q in questions),
+        "unanswerable_questions": sum(not q["answerable"] for q in questions),
+        "params": {
+            **chunking,
+            "retriever_k": config.RETRIEVER_K,
+            "rerank_top_n": config.RERANK_TOP_N,
+            "cohere_model": config.COHERE_MODEL,
+            "openai_model": config.OPENAI_MODEL,
+        },
+    })

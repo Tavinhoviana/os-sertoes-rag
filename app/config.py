@@ -30,7 +30,13 @@ RERANK_TOP_N = int(os.getenv("RERANK_TOP_N", "3"))
 # Paths
 DATA_DIR = BASE_DIR / "data"
 PDF_PATH = DATA_DIR / "os-sertoes.pdf"
-CHROMA_DIR = BASE_DIR / "chroma_db"
+CHROMA_DIR = Path(os.getenv("CHROMA_DIR", BASE_DIR / "chroma_db"))
+
+# Collection-specific chunking settings
+COLLECTIONS = {
+    "default": {"chunk_size": 4000, "chunk_overlap": 20},
+    "chunk1000": {"chunk_size": 1000, "chunk_overlap": 150},
+}
 
 
 def require_keys() -> None:

@@ -8,9 +8,11 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from app import config
 
+
 def load_pdf(pdf_path: Path) -> list[Document]:
     """Load a PDF, one Document per page."""
     return PyPDFLoader(str(pdf_path)).load()
+
 
 def split_documents(
     pages: list[Document],
@@ -25,6 +27,7 @@ def split_documents(
     )
     return splitter.split_documents(pages)
 
+
 def get_vectorstore(collection_name: str = "default") -> Chroma:
     """Open (or create) the persistent Chroma collection."""
     return Chroma(
@@ -33,9 +36,12 @@ def get_vectorstore(collection_name: str = "default") -> Chroma:
         persist_directory=str(config.CHROMA_DIR),
     )
 
+
 def ingest(
     pdf_path: Path = config.PDF_PATH,
     collection_name: str = "default",
+    chunk_size: int = config.CHUNK_SIZE,
+    chunk_overlap: int = config.CHUNK_OVERLAP,
 ) -> int:
     """Index the PDF if the collection is empty. Return the number of chunks."""
     config.require_keys()
@@ -47,9 +53,10 @@ def ingest(
         return existing  # already indexed, skip (no new embeddings)
 
     pages = load_pdf(pdf_path)
-    chunks = split_documents(pages)
+    chunks = split_documents(pages, chunk_size, chunk_overlap)
     vectorstore.add_documents(chunks)
     return len(chunks)
+
 
 if __name__ == "__main__":
     print(f"Chunks indexed: {ingest()}")
