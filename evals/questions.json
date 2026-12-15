@@ -13,13 +13,13 @@
     "expected_pages": [41],
     "answerable": true
   },
-  {
-    "id": 3,
-    "question": "Como é descrito o rio Vaza-Barris?",
-    "language": "pt",
-    "expected_pages": [231],
-    "answerable": true
-  },
+{
+  "id": 3,
+  "question": "Com que tipo de rio árido o autor compara o Vaza-Barris ao atravessar o deserto?",
+  "language": "pt",
+  "expected_pages": [231],
+  "answerable": true
+},
   {
     "id": 4,
     "question": "Em que circunstâncias o autor diz ter escrito o livro, segundo a nota preliminar?",
@@ -76,13 +76,13 @@
     "expected_pages": [40],
     "answerable": true
   },
-  {
-    "id": 12,
-    "question": "How is the Vaza-Barris river described?",
-    "language": "en",
-    "expected_pages": [231],
-    "answerable": true
-  },
+ {
+  "id": 12,
+  "question": "What kind of river does the author compare the Vaza-Barris to as it crosses the desert?",
+  "language": "en",
+  "expected_pages": [231],
+  "answerable": true
+},
   {
     "id": 13,
     "question": "Under what circumstances does the author say he wrote the book?",
