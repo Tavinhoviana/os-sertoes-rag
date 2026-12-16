@@ -29,4 +29,6 @@ def diagnose(collection: str = "default") -> None:
 
 
 if __name__ == "__main__":
-    diagnose()
+    import sys
+
+    diagnose(sys.argv[1] if len(sys.argv) > 1 else "default")
