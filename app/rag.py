@@ -40,7 +40,7 @@ def detect_language(text: str) -> str:
 
 
 def get_retriever(
-    collection_name: str = "default",
+    collection_name: str = config.DEFAULT_COLLECTION,
     use_rerank: bool = True,
     top_n: int = config.RERANK_TOP_N,
 ):
@@ -71,7 +71,9 @@ def format_context(docs: list[Document]) -> str:
 
 
 def ask(
-    question: str, collection_name: str = "default", use_rerank: bool = True
+    question: str,
+    collection_name: str = config.DEFAULT_COLLECTION,
+    use_rerank: bool = True,
 ) -> dict:
     """Return {"answer": str, "sources": [{"page": int, "snippet": str}, ...]}."""
     # 1. config.require_keys()

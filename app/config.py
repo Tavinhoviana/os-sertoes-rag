@@ -39,6 +39,9 @@ COLLECTIONS = {
     "chunk4000_clean": {"chunk_size": 4000, "chunk_overlap": 20, "clean_headers": True},
 }
 
+# Default collection to use if none is specified
+DEFAULT_COLLECTION = os.getenv("DEFAULT_COLLECTION", "chunk4000_clean")
+
 
 def require_keys() -> None:
     """Fail early with a clear message if a required key is missing."""
