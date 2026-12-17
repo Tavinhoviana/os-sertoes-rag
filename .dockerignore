@@ -1,0 +1,8 @@
+.venv
+.git
+.env
+data
+chroma_db
+notebooks
+__pycache__
+evals/results.json
