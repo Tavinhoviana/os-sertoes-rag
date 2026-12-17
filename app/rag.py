@@ -4,11 +4,11 @@ from langchain_core.documents import Document
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_openai import ChatOpenAI
+from langchain_protocol import Any
+from langdetect import DetectorFactory, LangDetectException, detect
 
 from app import config
 from app.ingestion import get_vectorstore
-
-from langdetect import DetectorFactory, LangDetectException, detect
 
 DetectorFactory.seed = 0  # makes detection deterministic
 
@@ -39,11 +39,16 @@ def detect_language(text: str) -> str:
         return "the same language as the Question"
 
 
-def get_retriever(collection_name: str = "default", use_rerank: bool = True):
+def get_retriever(
+    collection_name: str = "default",
+    use_rerank: bool = True,
+    top_n: int = config.RERANK_TOP_N,
+):
+    """Return a retriever: plain similarity search, or search + Cohere rerank."""
     vectorstore = get_vectorstore(collection_name)
     base = vectorstore.as_retriever(search_kwargs={"k": config.RETRIEVER_K})
     if use_rerank:
-        reranker = CohereRerank(model=config.COHERE_MODEL, top_n=config.RERANK_TOP_N)
+        reranker = CohereRerank(model=config.COHERE_MODEL, top_n=top_n)
         return ContextualCompressionRetriever(
             base_compressor=reranker, base_retriever=base
         )

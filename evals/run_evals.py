@@ -16,26 +16,45 @@ def load_questions() -> list[dict]:
     return json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))
 
 
-def retrieved_pages(question: str, collection: str, use_rerank: bool) -> list[str]:
-    """Pages of the top-3 chunks, as strings."""
-    docs = get_retriever(collection, use_rerank).invoke(question)
-    return [str(page_of(d)) for d in docs[:3]]
+def distinct_pages(docs, n: int = 3) -> list[str]:
+    """First n distinct pages, in ranking order."""
+    pages: list[str] = []
+    for d in docs:
+        page = str(page_of(d))
+        if page not in pages:
+            pages.append(page)
+        if len(pages) == n:
+            break
+    return pages
+
+
+def search(question: str, collection: str, use_rerank: bool) -> list:
+    """One retrieval call; rerank asks for 6 so distinct pages have room."""
+    return get_retriever(collection, use_rerank, top_n=6).invoke(question)
 
 
 def hit_at_3(pages: list[str], expected: list[int | str]) -> bool:
     return bool(set(pages) & {str(p) for p in expected})
 
 
-def evaluate_retrieval(questions: list[dict], collection: str, use_rerank: bool) -> float:
-    """Return hit@3 over the answerable questions."""
+def evaluate_retrieval(
+    questions: list[dict], collection: str, use_rerank: bool
+) -> dict[str, float]:
+    """Return hit@3 over chunks and over distinct pages, for answerable questions."""
     answerable = [q for q in questions if q["answerable"]]
-    hits = 0
+    chunk_hits = page_hits = 0
     for q in answerable:
-        pages = retrieved_pages(q["question"], collection, use_rerank)
-        hits += hit_at_3(pages, q["expected_pages"])
+        docs = search(q["question"], collection, use_rerank)
+        chunk_pages = [str(page_of(d)) for d in docs[:3]]
+        chunk_hits += hit_at_3(chunk_pages, q["expected_pages"])
+        page_hits += hit_at_3(distinct_pages(docs), q["expected_pages"])
         if use_rerank:
             time.sleep(RERANK_DELAY_SECONDS)
-    return hits / len(answerable) if answerable else 0.0
+    total = len(answerable)
+    return {
+        "hit_at_3": chunk_hits / total if total else 0.0,
+        "hit_at_3_distinct_pages": page_hits / total if total else 0.0,
+    }
 
 
 def evaluate_refusals(questions: list[dict], collection: str) -> float:
@@ -75,29 +94,34 @@ if __name__ == "__main__":
     rows = {}
     for use_rerank in (False, True):
         variant = "with_rerank" if use_rerank else "without_rerank"
-        rows[variant] = {"hit_at_3": evaluate_retrieval(questions, collection, use_rerank)}
+        rows[variant] = evaluate_retrieval(questions, collection, use_rerank)
 
     refusal_rate = evaluate_refusals(questions, collection)
 
     print(f"{run_label} ({collection})")
-    print(f"{'config':<16}{'hit@3':>8}")
+    print(f"{'config':<16}{'hit@3':>8}{'distinct':>10}")
     for variant, row in rows.items():
-        print(f"{variant:<16}{row['hit_at_3']:>8.2f}")
+        print(
+            f"{variant:<16}{row['hit_at_3']:>8.2f}"
+            f"{row['hit_at_3_distinct_pages']:>10.2f}"
+        )
     print(f"\nrefusal rate (unanswerable questions): {refusal_rate:.2f}")
 
-    save_run({
-        "label": run_label,
-        "collection": collection,
-        "retrieval": rows,
-        "refusal_rate": refusal_rate,
-        "refusal_uses_rerank": True,
-        "answerable_questions": sum(q["answerable"] for q in questions),
-        "unanswerable_questions": sum(not q["answerable"] for q in questions),
-        "params": {
-            **chunking,
-            "retriever_k": config.RETRIEVER_K,
-            "rerank_top_n": config.RERANK_TOP_N,
-            "cohere_model": config.COHERE_MODEL,
-            "openai_model": config.OPENAI_MODEL,
-        },
-    })
+    save_run(
+        {
+            "label": run_label,
+            "collection": collection,
+            "retrieval": rows,
+            "refusal_rate": refusal_rate,
+            "refusal_uses_rerank": True,
+            "answerable_questions": sum(q["answerable"] for q in questions),
+            "unanswerable_questions": sum(not q["answerable"] for q in questions),
+            "params": {
+                **chunking,
+                "retriever_k": config.RETRIEVER_K,
+                "rerank_top_n": config.RERANK_TOP_N,
+                "cohere_model": config.COHERE_MODEL,
+                "openai_model": config.OPENAI_MODEL,
+            },
+        }
+    )

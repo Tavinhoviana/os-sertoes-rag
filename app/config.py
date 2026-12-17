@@ -36,6 +36,7 @@ CHROMA_DIR = Path(os.getenv("CHROMA_DIR", BASE_DIR / "chroma_db"))
 COLLECTIONS = {
     "default": {"chunk_size": 4000, "chunk_overlap": 20},
     "chunk1000": {"chunk_size": 1000, "chunk_overlap": 150},
+    "chunk4000_clean": {"chunk_size": 4000, "chunk_overlap": 20, "clean_headers": True},
 }
 
 

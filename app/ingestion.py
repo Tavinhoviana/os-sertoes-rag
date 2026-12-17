@@ -42,6 +42,7 @@ def ingest(
     collection_name: str = "default",
     chunk_size: int = config.CHUNK_SIZE,
     chunk_overlap: int = config.CHUNK_OVERLAP,
+    clean_headers: bool = False,
 ) -> int:
     """Index the PDF if the collection is empty. Return the number of chunks."""
     config.require_keys()
@@ -53,9 +54,30 @@ def ingest(
         return existing  # already indexed, skip (no new embeddings)
 
     pages = load_pdf(pdf_path)
+    if clean_headers:
+        pages = strip_headers(pages)
     chunks = split_documents(pages, chunk_size, chunk_overlap)
     vectorstore.add_documents(chunks)
     return len(chunks)
+
+
+HEADERS = {
+    "os sertões | euclides da cunha",
+    "biblioteca básica brasileira – cultive um livro",
+}
+
+
+def strip_headers(pages: list[Document]) -> list[Document]:
+    """Remove the repeated running headers, keeping each page's metadata."""
+    cleaned = []
+    for page in pages:
+        lines = [
+            line
+            for line in page.page_content.splitlines()
+            if line.strip().lower() not in HEADERS
+        ]
+        cleaned.append(Document(page_content="\n".join(lines), metadata=page.metadata))
+    return cleaned
 
 
 if __name__ == "__main__":
