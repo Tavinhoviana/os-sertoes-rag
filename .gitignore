@@ -9,3 +9,5 @@ data/*.pdf
 naive_db/
 text_index/
 chroma_db/
+.dockerignore
+.git
