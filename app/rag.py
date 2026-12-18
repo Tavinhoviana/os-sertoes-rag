@@ -4,7 +4,6 @@ from langchain_core.documents import Document
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_openai import ChatOpenAI
-from langchain_protocol import Any
 from langdetect import DetectorFactory, LangDetectException, detect
 
 from app import config
